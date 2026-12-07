@@ -1,0 +1,8 @@
+# 24/7 hosting. The bot calls Telegram itself, so no domain, HTTPS or open ports are needed. See deploy/DEPLOY.md
+services:
+  bot:
+    build: ..
+    env_file: ../.env
+    volumes:
+      - ../data:/app/data          # database lives on the server disk (survives restarts)
+    restart: unless-stopped
